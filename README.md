@@ -87,4 +87,4 @@ The below test plot compares two versions of calculating the correlation functio
 <img src="https://github.com/user-attachments/assets/f514f3ec-a260-4273-ba0d-6e02b361365d" alt="" width="500">
 
 ## Publications
-- Márton Nagy, Aletta Purzsa, Máté Csanád, Dániel Kincses, <i>A novel method for calculating Bose-Einstein correlation functions with Coulomb final-state interaction</i>, Eur. Phys. J. C (2023) [arXiv:2308.10745](https://arxiv.org/abs/2308.10745)
+- Márton Nagy, Aletta Purzsa, Máté Csanád, Dániel Kincses, <i>A novel method for calculating Bose-Einstein correlation functions with Coulomb final-state interaction</i>, [Eur. Phys. J. C (2023)](https://doi.org/10.1140/epjc/s10052-023-12161-y) [[arXiv:2308.10745]](https://arxiv.org/abs/2308.10745)
