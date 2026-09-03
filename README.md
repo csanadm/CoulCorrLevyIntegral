@@ -1,6 +1,6 @@
 # Correlation function calculation with Lévy source and Coulomb FSI
 
- Bose-Einstein correlation function integral calculation based on a Lévy source, incorporating the Coulomb final-state interaction. Most of the integrals can be performed analytically, only one, very well behaving integral remains, that is performed numerically.
+ Bose-Einstein correlation function integral calculation based on a Lévy source, incorporating the Coulomb final-state interaction. Most of the integrals can be performed analytically, only one, very well behaving integral remains, that is performed numerically. These codes from the basis of the publication [Eur. Phys. J. C (2023)](https://doi.org/10.1140/epjc/s10052-023-12161-y) [[arXiv:2308.10745]](https://arxiv.org/abs/2308.10745) by Márton Nagy, Aletta Purzsa, Máté Csanád, Dániel Kincses, who also coauthored the codes in this repository.
 
 ## Description
 This package contains a calculation for quantum-statistical correlation functions, including Coulomb-correction, based on analytic results and a final numerical integration. For the calculation to work, the `boost` library is needed, although the numerical integral can be programmed by the user as well. One plotting code and the fit test requires `ROOT` (latter also `Minuit2`), and several `python` libraries are required for the `python` plotters as well.
