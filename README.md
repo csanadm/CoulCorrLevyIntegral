@@ -54,8 +54,7 @@ For the calculation to work, the following libraries are needed:
 
 ## Example results
 The below example has been created using the output from [coulcorrtest.cc](coulcorrtest.cc) via [coulcorrtestplot.py](coulcorrtestplot.py)
-
-![coulcorrtest](https://github.com/csanadm/CoulCorrLevyIntegral/assets/38218165/8ff72bda-34ae-4d04-bdf0-5486dcbdf6f7)
+<img width="640" alt="image" src="https://github.com/user-attachments/assets/2c67d40b-0a3c-4282-8142-1bfa04183aa2" />
 
 The below examples has been created using the output from [integraltest.cc](integraltest.cc) via [integraltest.py](integraltest.py)
 
