@@ -1,6 +1,6 @@
 # Correlation function calculation with Lévy source and Coulomb FSI
 
- Bose-Einstein correlation function integral calculation based on a Lévy source, incorporating the Coulomb final-state interaction. Most of the integrals can be performed analytically, only one, very well behaving integral remains, that is performed numerically. These codes form the basis of the publication [Eur. Phys. J. C (2023)](https://doi.org/10.1140/epjc/s10052-023-12161-y) [[arXiv:2308.10745]](https://arxiv.org/abs/2308.10745) by Márton Nagy, Aletta Purzsa, Máté Csanád, Dániel Kincses, who also coauthored the codes in this repository.
+ Bose-Einstein correlation function integral calculation based on a Lévy source, incorporating the Coulomb final-state interaction. Most of the integrals can be performed analytically, only one, very well behaving integral remains, that is performed numerically. These codes form the basis of the publication [Eur. Phys. J. C (2023)](https://doi.org/10.1140/epjc/s10052-023-12161-y) [[arXiv:2308.10745]](https://arxiv.org/abs/2308.10745) by Márton Nagy, Aletta Purzsa, Máté Csanád, Dániel Kincses, who also coauthored the codes in this repository. The generalization to non-spherical sources, and the treatment of the frame transformation between LCMS and PCMS used in the betaT part of this package (see [`betattest.cc`](betattest.cc)), are described in [Eur. Phys. J. C 86, 560 (2026)](https://doi.org/10.1140/epjc/s10052-026-15776-z) [[arXiv:2601.19626]](https://arxiv.org/abs/2601.19626).
 
 ## Description
 This package contains a calculation for quantum-statistical correlation functions, including Coulomb-correction, based on analytic results and a final numerical integration. For the calculation to work, the `boost` library is needed, although the numerical integral can be programmed by the user as well. One plotting code and the fit test requires `ROOT` (latter also `Minuit2`), and several `python` libraries are required for the `python` plotters as well.
@@ -35,7 +35,7 @@ For the calculation to work, the following libraries are needed:
 - [**coulcorrtestplot.py**](coulcorrtestplot.py): A `python` plotter for the test result (including the betaT curves, if present)
 - [**fitexample.cc**](fitexample.cc): An example `Minuit2` fit code, fitting the "fake" data provided in [`Cqdata.txt`](Cqdata.txt) (which was generated with [`coulcorrtest.cc`](coulcorrtest.cc), with the parameters alpha=1.2, R=5.3 fm, lambda=0.8). It can also fit with the betaT correction, see below
 - [**Cqdata_betaT.txt**](Cqdata_betaT.txt): "Fake" data for testing the betaT fit: the same Q values, errors and statistical fluctuations as in [`Cqdata.txt`](Cqdata.txt), but generated with betaT=0.9 (with the betaT calculation of [`coulcorrtest.cc`](coulcorrtest.cc), and the same alpha, R, lambda)
-- [**betattest.cc**](betattest.cc): Testing the betaT functionality
+- [**betattest.cc**](betattest.cc): Testing the betaT functionality, i.e., the calculation of the correlation function in LCMS with the Coulomb correction calculated in PCMS, as described in [arXiv:2601.19626](https://arxiv.org/abs/2601.19626)
 
 ### Testing the precision of the Gauss-Kronrod integral
 - [**integraltest.cc**](integraltest.cc): Calculation of the integral with various precision settings
@@ -50,7 +50,8 @@ For the calculation to work, the following libraries are needed:
 - The code `integraltest.cc` should also be run as  `./integraltest.exe > integraltest.out`, which then can be plotted as `python integraltest.py`, or via ROOT as `root.exe -b -q integraltest.C` (where the variable `const char* inputfile` has the name of the file from which data are to be plotted).
 
 ## Example results
-The below example has been created using the output from [coulcorrtest.cc](coulcorrtest.cc) via [coulcorrtestplot.py](coulcorrtestplot.py)
+The below example has been created using the output from [coulcorrtest.cc](coulcorrtest.cc) via [coulcorrtestplot.py](coulcorrtestplot.py) (the betaT curves are calculated as described in [arXiv:2601.19626](https://arxiv.org/abs/2601.19626))
+
 <img width="640" alt="image" src="https://github.com/user-attachments/assets/2c67d40b-0a3c-4282-8142-1bfa04183aa2" />
 
 The below examples have been created using the output from [integraltest.cc](integraltest.cc) via [integraltest.py](integraltest.py)
@@ -102,9 +103,10 @@ The fit with the betaT correction, `./fitexample.exe Cqdata_betaT.txt 0.9`, gene
 `err3: +0.0440761 -0.0435036`<br>
 The input parameters are again N=1, alpha=1.2, R=5.3 fm, lambda=0.8. Fitting the same data without the betaT correction (`./fitexample.exe Cqdata_betaT.txt 0`) gives a worse fit (chi2 = 187.4 for the same NDF=191) with biased parameters (lambda = 0.687, R = 4.68 fm, alpha = 1.35).
 
-The below test plot compares two versions of calculating the correlation function in LCMS (when the Coulomb calculation is in PCMS)
+The below test plot compares two versions of calculating the correlation function in LCMS (when the Coulomb calculation is in PCMS), see [arXiv:2601.19626](https://arxiv.org/abs/2601.19626) for details
 
 <img src="https://github.com/user-attachments/assets/f514f3ec-a260-4273-ba0d-6e02b361365d" alt="" width="500">
 
 ## Publications
 - Márton Nagy, Aletta Purzsa, Máté Csanád, Dániel Kincses, <i>A novel method for calculating Bose-Einstein correlation functions with Coulomb final-state interaction</i>, [Eur. Phys. J. C (2023)](https://doi.org/10.1140/epjc/s10052-023-12161-y) [[arXiv:2308.10745]](https://arxiv.org/abs/2308.10745)
+- Márton I. Nagy, Máté Csanád, Dániel Kincses, <i>A self-consistent calculation of non-spherical Bose-Einstein correlation functions with Coulomb final-state interaction</i>, [Eur. Phys. J. C 86, 560 (2026)](https://doi.org/10.1140/epjc/s10052-026-15776-z) [[arXiv:2601.19626]](https://arxiv.org/abs/2601.19626)
