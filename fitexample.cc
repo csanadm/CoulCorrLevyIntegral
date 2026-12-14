@@ -1,4 +1,6 @@
 #include <iostream>
+#include <cmath>
+#include <cstdlib>
 #include "CoulCorrCalc.h"
 #include "TH1.h"
 #include "TGraphErrors.h"
@@ -8,8 +10,10 @@
 
 using namespace std;
 
-CoulCorrCalc *cccinstance;
+CoulCorrCalc *cccinstance;        // betaT = 0: everything calculated in the same frame
+CoulCorrCalc *cccinstance_betaT;  // betaT != 0: Coulomb correction in PCMS, with spherical averaging
 TGraphErrors* gr;
+double betaT = 0.;                // transverse velocity of the pair, betaT = KT/mT; not fitted, set from the command line
 
 double Qmin;
 double Qmax;
@@ -39,7 +43,18 @@ double FitFunction(const double *x, const double *par)
   double R      = par[2];
   double alpha  = par[3];
   double Q      = x[0];
-  double corrfunc = cccinstance->FullCorrFuncValueLambda(alpha, R, lambda, Q);
+  double corrfunc = 0.;
+  if(betaT == 0.)
+    corrfunc = cccinstance->FullCorrFuncValueLambda(alpha, R, lambda, Q);
+  else
+  {
+    // Q and R are in LCMS, while the Coulomb correction is calculated in PCMS, at QPCMS = QLCMS*sqrt(1-betaT^2/3),
+    // with spherical averaging over the source (as in betattest.cc); it multiplies the pure LCMS correlation function
+    double QPCMS = Q*sqrt(1.-betaT*betaT/3.);
+    double CoulombCorr = cccinstance_betaT->CoulCorrValue(alpha, R, QPCMS);
+    double PureCorrFunc = cccinstance->PureCorrFuncValueLambda(alpha, R, 1.0, Q);
+    corrfunc = 1. - lambda + lambda*CoulombCorr*PureCorrFunc;
+  }
   return N*corrfunc;
 }
 
@@ -63,13 +78,21 @@ double MyChi2(const double *par)
   return chi2;
 }
 
-int main()
+// Usage: ./fitexample.exe [datafile] [betaT]    (defaults: Cqdata.txt and betaT = 0)
+// For example: ./fitexample.exe Cqdata_betaT.txt 0.9
+int main(int argc, char *argv[])
 {
-  // Initialize Coulomb Fourier calculation instance
+  const char *datafile = (argc > 1 ? argv[1] : "Cqdata.txt");
+  betaT = (argc > 2 ? atof(argv[2]) : 0.);
+  cout << "Fitting " << datafile << " with betaT = " << betaT << endl;
+
+  // Initialize Coulomb Fourier calculation instances
   cccinstance = new CoulCorrCalc();
+  cccinstance_betaT = new CoulCorrCalc();
+  cccinstance_betaT->SetBetaT(betaT);
   
   // Initialize TGraphErrors instance by loading some data into it
-  gr = new TGraphErrors("Cqdata.txt","%lg %lg %lg");
+  gr = new TGraphErrors(datafile,"%lg %lg %lg");
   
   // Setting the fit range
   Qmin = 0.005;
@@ -130,6 +153,9 @@ int main()
     cout << "err" << ipar << ": +" << errup[ipar] << " " << errdn[ipar] << endl;
   }
 
+  delete cccinstance;
+  delete cccinstance_betaT;
+  delete gr;
   return 0;
 }
 
