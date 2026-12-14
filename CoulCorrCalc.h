@@ -8,7 +8,8 @@
 //#include <limits>
 #include "basics.h"
 #include "HypCalculator.h"
-#include "CoulCorrCalc.h"
+#include <unordered_map>
+#include <utility>
 
 class CoulCorrCalc
 {
@@ -42,8 +43,8 @@ class CoulCorrCalc
 
 private:
   // Private functions, explained in the source code
-  inline double f_s_y_integrand(const double y, const double q, const double RLCMS, const double alpha);
   double f_s(const double q, const double R, const double alpha);
+  void f_s_pair(const double x, const double k, const double Rcc, const double alpha, double& fs_kx, double& fs_kix);
   inline double A_1_s_wo_int(const double x, const double k, const double R, const double alpha, const double eta);
   inline double A_2_s_wo_int(const double x, const double k, const double R, const double alpha, const double eta);
   double A1_int(const double k, const double R, const double alpha, const double eta);
@@ -65,6 +66,14 @@ private:
   unsigned int NMaxIter;
   double epsTolerance;
   int NFuncCalls;
+
+  // Integrand-independent quantities, set in FullCorrFuncValue before the A1, A2 integrals
+  double fs_0;      // f_s(0, Rcc, alpha)
+  double fs_2k;     // f_s(2k, Rcc, alpha)
+  double exp_pieta; // exp(M_PI*eta)
+  double mhalf_2kR_alpha; // -0.5*|2k*Rcc/hbarc|^alpha
+  // f_s(2kx), f_s(2k/x) values computed in the A1 integrand, reused in the A2 integrand (only used if betaT != 0)
+  std::unordered_map<double, std::pair<double, double> > fs_memo;
 };
 
 #endif // _CoulCorrCalc_h_

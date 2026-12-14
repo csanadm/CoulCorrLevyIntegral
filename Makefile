@@ -11,7 +11,7 @@ DepDir        = ./deps
 ExeDir        = .
 
 CXX           = g++
-CFLAGS        = -O3 -Wall -fPIC -fno-inline -std=c++14
+CFLAGS        = -O3 -Wall -fPIC -std=c++14
 LD            = g++
 LDFLAGS       = -O3 
 RFLAGS        = $(CFLAGS) $(ROOTCFLAGS)
