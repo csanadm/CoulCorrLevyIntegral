@@ -1,12 +1,9 @@
 # Correlation function calculation with Lévy source and Coulomb FSI
 
- Bose-Einstein correlation function integral calculation based on a Lévy source, incorporating the Coulomb final-state interaction. Most of the integrals can be performed analytically, only one, very well behaving integral remains, that is performed numerically. These codes from the basis of the publication [Eur. Phys. J. C (2023)](https://doi.org/10.1140/epjc/s10052-023-12161-y) [[arXiv:2308.10745]](https://arxiv.org/abs/2308.10745) by Márton Nagy, Aletta Purzsa, Máté Csanád, Dániel Kincses, who also coauthored the codes in this repository.
+ Bose-Einstein correlation function integral calculation based on a Lévy source, incorporating the Coulomb final-state interaction. Most of the integrals can be performed analytically, only one, very well behaving integral remains, that is performed numerically. These codes form the basis of the publication [Eur. Phys. J. C (2023)](https://doi.org/10.1140/epjc/s10052-023-12161-y) [[arXiv:2308.10745]](https://arxiv.org/abs/2308.10745) by Márton Nagy, Aletta Purzsa, Máté Csanád, Dániel Kincses, who also coauthored the codes in this repository.
 
 ## Description
 This package contains a calculation for quantum-statistical correlation functions, including Coulomb-correction, based on analytic results and a final numerical integration. For the calculation to work, the `boost` library is needed, although the numerical integral can be programmed by the user as well. One plotting code and the fit test requires `ROOT` (latter also `Minuit2`), and several `python` libraries are required for the `python` plotters as well.
-
-## Description
-This package contains a calculation for quantum-statistical correlation functions, including Coulomb-correction, based on anlytic results and final numerical integration.
 
 ## Dependencies
 
@@ -56,7 +53,7 @@ For the calculation to work, the following libraries are needed:
 The below example has been created using the output from [coulcorrtest.cc](coulcorrtest.cc) via [coulcorrtestplot.py](coulcorrtestplot.py)
 <img width="640" alt="image" src="https://github.com/user-attachments/assets/2c67d40b-0a3c-4282-8142-1bfa04183aa2" />
 
-The below examples has been created using the output from [integraltest.cc](integraltest.cc) via [integraltest.py](integraltest.py)
+The below examples have been created using the output from [integraltest.cc](integraltest.cc) via [integraltest.py](integraltest.py)
 
 ![integraltest Q040](https://github.com/csanadm/CoulCorrLevyIntegral/assets/38218165/d3362a56-d303-4187-b83c-61817ec2df94)
 ![integraltest Q200](https://github.com/csanadm/CoulCorrLevyIntegral/assets/38218165/b6cb5c80-b3d2-4925-8336-57806f08608c)
